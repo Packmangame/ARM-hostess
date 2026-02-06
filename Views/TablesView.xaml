@@ -1,0 +1,65 @@
+<UserControl x:Class="RestaurantArm.Wpf.Views.TablesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.ColumnSpan="2" Margin="0,0,0,8" VerticalAlignment="Top">
+            <Button Content="Загрузить" Width="110" Margin="0,0,8,0" Command="{Binding Tables.LoadCommand}"/>
+            <Button Content="Добавить" Width="110" Margin="0,0,8,0" Command="{Binding Tables.AddCommand}"/>
+            <Button Content="Сохранить" Width="110" Margin="0,0,8,0" Command="{Binding Tables.SaveCommand}"/>
+            <Button Content="Удалить" Width="110" Command="{Binding Tables.DeleteCommand}"/>
+        </StackPanel>
+
+        <DataGrid Grid.Column="0" Margin="0,40,8,0"
+                  ItemsSource="{Binding Tables.Items}"
+                  SelectedItem="{Binding Tables.Selected, Mode=TwoWay}"
+                  AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Зал" Binding="{Binding DiningArea.Name}" Width="*"/>
+                <DataGridTextColumn Header="Метка" Binding="{Binding Label}" Width="120"/>
+                <DataGridTextColumn Header="Мин" Binding="{Binding CapacityMin}" Width="70"/>
+                <DataGridTextColumn Header="Макс" Binding="{Binding CapacityMax}" Width="70"/>
+                <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive}" Width="90"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Column="1" Margin="0,40,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="170"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Зал" VerticalAlignment="Center"/>
+            <ComboBox Grid.Column="1" Margin="0,0,0,8"
+                      ItemsSource="{Binding Tables.Areas}"
+                      SelectedValuePath="Id"
+                      SelectedValue="{Binding Tables.Selected.DiningAreaId, Mode=TwoWay}"
+                      DisplayMemberPath="Name"/>
+
+            <TextBlock Grid.Row="1" Text="Метка" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,8"
+                     Text="{Binding Tables.Selected.Label, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="2" Text="Вместимость мин" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="2" Grid.Column="1" Margin="0,0,0,8"
+                     Text="{Binding Tables.Selected.CapacityMin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="3" Text="Вместимость макс" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="3" Grid.Column="1" Margin="0,0,0,8"
+                     Text="{Binding Tables.Selected.CapacityMax, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <CheckBox Grid.Row="4" Grid.ColumnSpan="2" Content="Активен" IsChecked="{Binding Tables.Selected.IsActive, Mode=TwoWay}" Margin="0,6,0,0"/>
+        </Grid>
+    </Grid>
+</UserControl>

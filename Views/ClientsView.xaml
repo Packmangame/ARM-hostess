@@ -1,0 +1,62 @@
+<UserControl x:Class="RestaurantArm.Wpf.Views.ClientsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.ColumnSpan="2" Margin="0,0,0,8" VerticalAlignment="Top">
+            <Button Content="Загрузить" Width="110" Margin="0,0,8,0" Command="{Binding Clients.LoadCommand}"/>
+            <Button Content="Добавить" Width="110" Margin="0,0,8,0" Command="{Binding Clients.AddCommand}"/>
+            <Button Content="Сохранить" Width="110" Margin="0,0,8,0" Command="{Binding Clients.SaveCommand}"/>
+            <Button Content="Удалить" Width="110" Command="{Binding Clients.DeleteCommand}"/>
+        </StackPanel>
+
+        <DataGrid Grid.Column="0" Margin="0,40,8,0"
+                  ItemsSource="{Binding Clients.Items}"
+                  SelectedItem="{Binding Clients.Selected, Mode=TwoWay}"
+                  AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Тип" Binding="{Binding ClientType}" Width="90"/>
+                <DataGridTextColumn Header="Имя / Компания" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Телефон" Binding="{Binding PhoneE164}" Width="140"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Column="1" Margin="0,40,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="170"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Тип клиента" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" Margin="0,0,0,8"
+                     Text="{Binding Clients.Selected.ClientType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="1" Text="Имя / Компания" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,8"
+                     Text="{Binding Clients.Selected.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="2" Text="Телефон (E.164)" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="2" Grid.Column="1" Margin="0,0,0,8"
+                     Text="{Binding Clients.Selected.PhoneE164, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="3" Text="Email" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="3" Grid.Column="1" Margin="0,0,0,8"
+                     Text="{Binding Clients.Selected.Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="4" Text="Комментарий" VerticalAlignment="Top"/>
+            <TextBox Grid.Row="4" Grid.Column="1" AcceptsReturn="True" TextWrapping="Wrap" Height="120"
+                     Text="{Binding Clients.Selected.Note, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        </Grid>
+    </Grid>
+</UserControl>
